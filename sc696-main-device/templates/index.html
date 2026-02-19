@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SC696 Device Control</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SC696 Device Control</h1>
+            <p class="subtitle">WiFi and Network Configuration</p>
+        </header>
+
+        <main>
+            <!-- WiFi Status Section -->
+            <section class="card">
+                <h2>WiFi Status</h2>
+                <div class="status-box">
+                    <span id="wifi-status" class="status-indicator">Checking...</span>
+                    <span id="wifi-text">Loading...</span>
+                </div>
+                <button id="wifi-toggle" class="btn btn-primary">Toggle WiFi</button>
+            </section>
+
+            <!-- Add Network Section -->
+            <section class="card">
+                <h2>Add WiFi Network</h2>
+                <div class="scan-controls">
+                    <button id="scan-btn" class="btn btn-secondary" width="48%">Scan Networks</button>
+                    <span id="scan-status" class="scan-status"></span>
+                </div>
+                <div id="scan-results" class="scan-results" style="display:none;">
+                    <h3>Available Networks</h3>
+                    <div id="available-networks" class="networks-container">
+                        Loading...
+                    </div>
+                </div>
+                <form id="add-network-form">
+                    <div class="form-group">
+                        <label for="ssid">Network Name (SSID):</label>
+                        <input type="text" id="ssid" name="ssid" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password">
+                    </div>
+                    <button type="submit" class="btn btn-success">Connect to Network</button>
+                </form>
+            </section>
+
+            <!-- Connected Networks Section -->
+            <section class="card">
+                <h2>Connected Networks</h2>
+                <div id="networks-list" class="networks-container">
+                    <p>Loading networks...</p>
+                </div>
+            </section>
+
+            <!-- Messages -->
+            <div id="message" class="message"></div>
+        </main>
+
+        <footer>
+            <p>SC696 Control Panel v0.1.0</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
